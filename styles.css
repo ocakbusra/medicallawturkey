@@ -1030,6 +1030,29 @@ a.channel { cursor: pointer; }
 .channel-text span {
   font-size: 0.82rem; color: var(--text-muted);
 }
+#contact .channel-icon {
+  background: var(--teal-bg);
+  color: var(--teal);
+}
+#contact .channel-text { min-width: 0; }
+#contact .contact-email-link,
+#contact a.channel .channel-text span {
+  color: var(--teal);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+#contact .contact-email-link {
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+#contact .contact-email-link:hover,
+#contact .office-phone:hover,
+#contact a.channel:hover .channel-text span { color: var(--teal-dark); }
+#contact .contact-channels a:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
 .office-channel { align-items: flex-start; }
 .office-channel .channel-icon { margin-top: 0.15rem; }
 .office-list {
