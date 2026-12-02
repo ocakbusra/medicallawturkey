@@ -121,7 +121,7 @@ ul { list-style: none; }
   margin: 0; padding: 0; list-style: none;
 }
 .nav-links a,
-.specializations-toggle {
+:is(.specializations-toggle, .knowledge-hub-toggle) {
   color: var(--text-muted); font-size: 0.84rem; font-weight: 500;
   transition: color var(--transition);
   position: relative;
@@ -138,7 +138,7 @@ ul { list-style: none; }
 .nav-links a.active::after,
 .nav-links a[aria-current="page"]::after { width: 100%; }
 .nav-inner { position: relative; }
-.specializations-toggle {
+:is(.specializations-toggle, .knowledge-hub-toggle) {
   display: flex;
   align-items: center;
   min-height: 44px;
@@ -146,64 +146,58 @@ ul { list-style: none; }
   cursor: pointer;
   white-space: nowrap;
 }
-.specializations-toggle::-webkit-details-marker { display: none; }
-.specializations-toggle::marker { content: ''; }
-.specializations-toggle:hover,
-.specializations-toggle.active,
-.specializations-dropdown[open] > .specializations-toggle { color: var(--teal); }
-.specializations-toggle:focus-visible {
+:is(.specializations-toggle, .knowledge-hub-toggle)::-webkit-details-marker { display: none; }
+:is(.specializations-toggle, .knowledge-hub-toggle)::marker { content: ''; }
+:is(.specializations-toggle, .knowledge-hub-toggle):hover,
+:is(.specializations-toggle, .knowledge-hub-toggle).active,
+details[open] > :is(.specializations-toggle, .knowledge-hub-toggle) { color: var(--teal); }
+:is(.specializations-toggle, .knowledge-hub-toggle):focus-visible {
   outline: 2px solid var(--teal);
   outline-offset: 4px;
   border-radius: 4px;
 }
-.specializations-menu {
+@media (min-width: 1024px) {
+  details[open] > :is(.specializations-toggle, .knowledge-hub-toggle)::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    height: 12px;
+  }
+}
+:is(.specializations-menu, .knowledge-hub-menu) {
   position: absolute;
   top: 100%;
   left: 50%;
   translate: -50% 0;
   z-index: 110;
-  width: min(800px, calc(100vw - 2rem));
+  width: min(536px, calc(100vw - 2rem));
   max-height: calc(100vh - 6rem);
   max-height: calc(100dvh - 6rem);
   overflow-y: auto;
   background: var(--white);
-  border: 1px solid rgba(14,116,144,0.22);
-  border-top: 3px solid var(--teal);
-  border-radius: 0 0 14px 14px;
-  box-shadow: 0 20px 50px rgba(12,31,63,0.16);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
 }
-.specializations-menu-header {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  padding: 1.1rem 1.3rem;
-  background: linear-gradient(135deg, var(--teal-bg), var(--off-white));
-  border-bottom: 1px solid var(--border);
+.nav-knowledge-hub { position: relative; }
+.knowledge-hub-menu {
+  width: 228px;
+  max-width: calc(100vw - 2rem);
 }
-.specializations-menu-cross { display: inline-flex; flex: none; }
-.specializations-menu-cross svg { width: 28px; height: 28px; }
-.specializations-menu-eyebrow {
-  display: block;
-  color: var(--teal);
-  font-size: 0.65rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.specializations-menu-heading {
-  display: block;
-  color: var(--navy);
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.25;
-}
+.knowledge-hub-menu-list { padding: 0.5rem; }
 .specializations-menu-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.25rem 0.5rem;
   padding: 1rem;
 }
-.nav-links .specializations-menu-grid a,
+.specializations-menu-column {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+}
+.nav-links :is(.specializations-menu-grid, .knowledge-hub-menu-list) a,
 .nav-links .specializations-menu-all {
   display: block;
   border-radius: 8px;
@@ -214,10 +208,10 @@ ul { list-style: none; }
   line-height: 1.35;
   white-space: normal;
 }
-.nav-links .specializations-menu-grid a::after,
+.nav-links :is(.specializations-menu-grid, .knowledge-hub-menu-list) a::after,
 .nav-links .specializations-menu-all::after { display: none; }
-.nav-links .specializations-menu-grid a:hover,
-.nav-links .specializations-menu-grid a:focus-visible {
+.nav-links :is(.specializations-menu-grid, .knowledge-hub-menu-list) a:hover,
+.nav-links :is(.specializations-menu-grid, .knowledge-hub-menu-list) a:focus-visible {
   color: var(--teal-dark);
   background: var(--teal-bg);
 }
@@ -1973,8 +1967,8 @@ footer {
   }
   .nav-links.active a { font-size: 0.95rem; padding: 0.5rem 0; }
   .nav-links > li { width: 100%; }
-  .specializations-toggle { width: 100%; padding: 0.5rem 0; font-size: 0.95rem; }
-  .specializations-menu {
+  :is(.specializations-toggle, .knowledge-hub-toggle) { width: 100%; padding: 0.5rem 0; font-size: 0.95rem; }
+  :is(.specializations-menu, .knowledge-hub-menu) {
     position: static;
     translate: none;
     width: 100%;
@@ -1984,8 +1978,7 @@ footer {
     border-radius: 10px;
     box-shadow: none;
   }
-  .specializations-menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .nav-links.active .specializations-menu-grid a { padding: 0.65rem; font-size: 0.84rem; }
+  .nav-links.active :is(.specializations-menu-grid, .knowledge-hub-menu-list) a { padding: 0.65rem; font-size: 0.84rem; }
   
   .hero h1 { font-size: 2rem !important; line-height: 1.15; overflow-wrap: anywhere; }
   .hero-inner {

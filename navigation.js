@@ -36,8 +36,6 @@
     var nav = document.getElementById('mainNav');
     var hamburger = document.getElementById('hamburgerBtn');
     var links = document.getElementById('navLinks');
-    var specializations = nav && nav.querySelector('.specializations-dropdown');
-    var specializationsToggle = specializations && specializations.querySelector('summary');
 
     if (!nav || !hamburger || !links || nav.dataset.navigationReady === 'true') {
       return;
@@ -48,14 +46,61 @@
     hamburger.setAttribute('aria-controls', 'navLinks');
     hamburger.setAttribute('aria-expanded', 'false');
 
-    function closeSpecializations(returnFocus) {
-      if (!specializations || !specializations.open) return;
-      specializations.open = false;
-      if (returnFocus && specializationsToggle) specializationsToggle.focus();
+    var dropdowns = Array.from(links.querySelectorAll('details')).map(function (dropdown) {
+      var trigger = dropdown.querySelector('summary');
+      var hoverOpened = false;
+      var hoverCloseTimer;
+
+      function close(returnFocus) {
+        window.clearTimeout(hoverCloseTimer);
+        hoverOpened = false;
+        if (!dropdown.open) return;
+        dropdown.open = false;
+        if (returnFocus) trigger.focus();
+      }
+
+      dropdown.addEventListener('pointerenter', function (event) {
+        if (event.pointerType !== 'mouse' || window.innerWidth <= MOBILE_NAV_MAX_WIDTH) return;
+        window.clearTimeout(hoverCloseTimer);
+        if (dropdown.open) return;
+        closeOtherDropdowns(dropdown);
+        hoverOpened = true;
+        dropdown.open = true;
+      });
+
+      dropdown.addEventListener('pointerleave', function (event) {
+        if (event.pointerType !== 'mouse' || !hoverOpened) return;
+        hoverCloseTimer = window.setTimeout(function () {
+          if (dropdown.contains(document.activeElement) && document.activeElement !== trigger) return;
+          close(false);
+        }, 220);
+      });
+
+      dropdown.addEventListener('focusout', function (event) {
+        if (hoverOpened && !dropdown.contains(event.relatedTarget) && !dropdown.matches(':hover')) {
+          close(false);
+        }
+      });
+
+      trigger.addEventListener('click', function (event) {
+        if (!dropdown.open) closeOtherDropdowns(dropdown);
+        if (!hoverOpened || !dropdown.open) return;
+        window.clearTimeout(hoverCloseTimer);
+        hoverOpened = false;
+        if (event.detail > 0) event.preventDefault();
+      });
+
+      return { element: dropdown, close: close };
+    });
+
+    function closeOtherDropdowns(current) {
+      dropdowns.forEach(function (dropdown) {
+        if (dropdown.element !== current) dropdown.close(false);
+      });
     }
 
     function setMenuOpen(isOpen, returnFocus) {
-      if (!isOpen) closeSpecializations(false);
+      if (!isOpen) closeOtherDropdowns();
       links.classList.toggle('active', isOpen);
       hamburger.classList.toggle('active', isOpen);
       nav.classList.toggle('menu-open', isOpen);
@@ -82,15 +127,14 @@
 
     links.addEventListener('click', function (event) {
       if (event.target.closest('a')) {
-        closeSpecializations(false);
         setMenuOpen(false, false);
       }
     });
 
     document.addEventListener('click', function (event) {
-      if (specializations && specializations.open && !specializations.contains(event.target)) {
-        closeSpecializations(false);
-      }
+      dropdowns.forEach(function (dropdown) {
+        if (!dropdown.element.contains(event.target)) dropdown.close(false);
+      });
       if (menuIsOpen() && !nav.contains(event.target)) {
         setMenuOpen(false, false);
       }
@@ -98,8 +142,9 @@
 
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape') {
-        if (specializations && specializations.open) {
-          closeSpecializations(true);
+        var openDropdown = dropdowns.find(function (dropdown) { return dropdown.element.open; });
+        if (openDropdown) {
+          openDropdown.close(true);
           event.preventDefault();
         } else if (menuIsOpen()) {
           setMenuOpen(false, true);
@@ -111,7 +156,7 @@
     var wasMobile = window.innerWidth <= MOBILE_NAV_MAX_WIDTH;
     window.addEventListener('resize', function () {
       var isMobile = window.innerWidth <= MOBILE_NAV_MAX_WIDTH;
-      if (isMobile !== wasMobile) closeSpecializations(false);
+      if (isMobile !== wasMobile) closeOtherDropdowns();
       wasMobile = isMobile;
       if (!isMobile && menuIsOpen()) {
         setMenuOpen(false, false);
