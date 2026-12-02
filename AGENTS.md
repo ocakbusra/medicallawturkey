@@ -33,3 +33,12 @@ Every HTML page on this site **must** include the fixed floating WhatsApp icon i
 ### Quick check
 
 Before finishing any page create/edit task, confirm the file contains `class="floating-whatsapp"`.
+
+## Article case-review form (mandatory for new articles)
+
+Every new article page must be linked from `articles.html` and include one contextual, collapsible case-review form in its `case-sidebar`, using the design and fields from the form in `glossary-health-law.html` (`glossary-hero-form` and `glossary-request-form`). Do not use the old generic “Need legal guidance?” and “Explore the guides” sidebar cards in an article.
+
+- Keep the visible “Request a confidential case review” heading and add a short topic line specific to the article. Write the form introduction and message-field question for that article’s subject; do not reuse generic copy across unrelated topics or imply that a complication proves fault.
+- Set the hidden `procedure` value to `Article enquiry: ` followed by the article’s H1. Keep the same Web3Forms action and access key as the working glossary form, its required contact fields, phone country-code control, privacy acknowledgement, privacy/data-notice links, submit button, and live status message.
+- Link both `styles.css` and `interior.css`, and load `specialization-form.js` so validation and submission work. The form must remain usable at desktop and mobile widths.
+- Before finishing, confirm the page has exactly one `article-request-form`, no generic sidebar block, one `floating-whatsapp` button, and passes `python3 scripts/validate_static_site.py`.

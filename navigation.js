@@ -36,6 +36,8 @@
     var nav = document.getElementById('mainNav');
     var hamburger = document.getElementById('hamburgerBtn');
     var links = document.getElementById('navLinks');
+    var specializations = nav && nav.querySelector('.specializations-dropdown');
+    var specializationsToggle = specializations && specializations.querySelector('summary');
 
     if (!nav || !hamburger || !links || nav.dataset.navigationReady === 'true') {
       return;
@@ -46,7 +48,14 @@
     hamburger.setAttribute('aria-controls', 'navLinks');
     hamburger.setAttribute('aria-expanded', 'false');
 
+    function closeSpecializations(returnFocus) {
+      if (!specializations || !specializations.open) return;
+      specializations.open = false;
+      if (returnFocus && specializationsToggle) specializationsToggle.focus();
+    }
+
     function setMenuOpen(isOpen, returnFocus) {
+      if (!isOpen) closeSpecializations(false);
       links.classList.toggle('active', isOpen);
       hamburger.classList.toggle('active', isOpen);
       nav.classList.toggle('menu-open', isOpen);
@@ -73,24 +82,38 @@
 
     links.addEventListener('click', function (event) {
       if (event.target.closest('a')) {
+        closeSpecializations(false);
         setMenuOpen(false, false);
       }
     });
 
     document.addEventListener('click', function (event) {
+      if (specializations && specializations.open && !specializations.contains(event.target)) {
+        closeSpecializations(false);
+      }
       if (menuIsOpen() && !nav.contains(event.target)) {
         setMenuOpen(false, false);
       }
     });
 
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && menuIsOpen()) {
-        setMenuOpen(false, true);
+      if (event.key === 'Escape') {
+        if (specializations && specializations.open) {
+          closeSpecializations(true);
+          event.preventDefault();
+        } else if (menuIsOpen()) {
+          setMenuOpen(false, true);
+          event.preventDefault();
+        }
       }
     });
 
+    var wasMobile = window.innerWidth <= MOBILE_NAV_MAX_WIDTH;
     window.addEventListener('resize', function () {
-      if (window.innerWidth > MOBILE_NAV_MAX_WIDTH && menuIsOpen()) {
+      var isMobile = window.innerWidth <= MOBILE_NAV_MAX_WIDTH;
+      if (isMobile !== wasMobile) closeSpecializations(false);
+      wasMobile = isMobile;
+      if (!isMobile && menuIsOpen()) {
         setMenuOpen(false, false);
       }
     });

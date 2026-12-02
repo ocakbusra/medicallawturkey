@@ -16,6 +16,18 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://www.medicallawturkey.com"
 SITEMAP = ROOT / "sitemap.xml"
+LEGACY_ARTICLES_WITHOUT_CONTEXTUAL_REVIEW_FORM = {
+    "understanding-legal-rights-cosmetic-surgery-complications-turkey.html",
+    "medical-malpractice-and-compensation-liability-in-turkey.html",
+    "patient-rights-and-informed-consent-in-turkey.html",
+    "liposuction-body-contouring-complications-turkey-legal-rights.html",
+    "cosmetic-surgery-complications-turkey-legal-rights.html",
+    "clinic-blocked-me-after-surgery-legal-case-turkey.html",
+    "rhinoplasty-in-turkey-went-wrong-medical-malpractice.html",
+    "how-compensation-is-assessed-turkish-medical-malpractice.html",
+    "breast-reduction-negligence-turkey.html",
+    "tummy-tuck-malpractice-turkey.html",
+}
 
 
 class PageParser(HTMLParser):
@@ -210,6 +222,49 @@ def validate() -> list[str]:
                 f"{page.name}: {error}" for error in validate_profile_page_schema(schema)
             )
 
+    # New article pages must use the contextual case-review form, not the old sidebar CTA.
+    article_index = ROOT / "articles.html"
+    if article_index in parsed_pages:
+        for tag, attrs in parsed_pages[article_index].tags:
+            if tag != "a" or "cs-card" not in (attrs.get("class") or "").split():
+                continue
+            target_info = local_target(article_index, attrs.get("href") or "")
+            if not target_info:
+                continue
+            article = target_info[0]
+            if article.name in LEGACY_ARTICLES_WITHOUT_CONTEXTUAL_REVIEW_FORM or article not in parsed_pages:
+                continue
+            article_tags = parsed_pages[article].tags
+            forms = [
+                attrs for tag, attrs in article_tags
+                if tag == "form" and "article-request-form" in (attrs.get("class") or "").split()
+            ]
+            if len(forms) != 1:
+                errors.append(f"{article.name}: expected one contextual article-request-form, found {len(forms)}")
+            elif forms[0].get("action") != "https://api.web3forms.com/submit":
+                errors.append(f"{article.name}: article form has an unexpected action")
+            if not any(
+                tag == "span" and "article-review-topic" in (attrs.get("class") or "").split()
+                for tag, attrs in article_tags
+            ):
+                errors.append(f"{article.name}: article form is missing its visible topic line")
+            if not any(
+                tag == "input" and attrs.get("name") == "procedure"
+                and (attrs.get("value") or "").startswith("Article enquiry: ")
+                for tag, attrs in article_tags
+            ):
+                errors.append(f"{article.name}: article form is missing its page-specific procedure value")
+            if not any(
+                tag == "script" and (attrs.get("src") or "").split("?", 1)[0] == "specialization-form.js"
+                for tag, attrs in article_tags
+            ):
+                errors.append(f"{article.name}: missing specialization-form.js for article form submission")
+            if not any(
+                tag == "link" and (attrs.get("href") or "").split("?", 1)[0] == "interior.css"
+                for tag, attrs in article_tags
+            ):
+                errors.append(f"{article.name}: missing interior.css for article form layout")
+
     for page, parser in parsed_pages.items():
         for tag, attrs in parser.tags:
             raw_url = None
@@ -301,7 +356,7 @@ def validate() -> list[str]:
             f"Static site validation passed: {len(pages)} HTML pages, "
             f"{len(expected_sitemap)} sitemap URLs, local links/assets/fragments, "
             "unique titles (max 70 characters), homepage reachability, canonical tags, "
-            "H1s, JSON-LD, and WhatsApp links."
+            "H1s, JSON-LD, article forms, and WhatsApp links."
         )
     return errors
 

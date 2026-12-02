@@ -301,7 +301,7 @@ def render_page(item: dict, terms_by_slug: dict[str, dict]) -> str:
   <meta name="twitter:image" content="{SITE}/images/glossary/{slug}-1.webp">
   <script type="application/ld+json">{schema}</script>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261002-content2">
+  <link rel="stylesheet" href="styles.css?v=20261202-specializations-menu3">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="apple-touch-icon" href="images/logo.png">
   <link rel="stylesheet" href="interior.css?v=20261019-layout1">
@@ -311,7 +311,38 @@ def render_page(item: dict, terms_by_slug: dict[str, dict]) -> str:
   <nav id="mainNav" class="scrolled">
     <div class="nav-inner">
       <a href="/" class="logo" aria-label="Medical Law Türkiye Home"><div class="logo-cross"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><line x1="14" y1="2" x2="14" y2="26" stroke="#0E7490" stroke-width="4"/><line x1="2" y1="14" x2="26" y2="14" stroke="#0E7490" stroke-width="4"/></svg></div><div class="logo-text"><span class="logo-main">Medical<br>Law</span><span class="logo-sub">Turkey</span></div></a>
-      <ul class="nav-links" id="navLinks"><li><a href="/#about">About Us</a></li><li><a href="specializations.html">Our Specializations</a></li><li><a href="casestudies.html">Case Studies</a></li><li><a href="articles.html">Articles</a></li><li><a href="glossary.html" class="active">Glossary</a></li><li><a href="/#contact">Contact</a></li></ul>
+      <ul class="nav-links" id="navLinks"><li><a href="/#about">About Us</a></li><li class="nav-specializations">
+          <details class="specializations-dropdown">
+            <summary class="specializations-toggle">Our Specializations <span class="specializations-plus" aria-hidden="true">+</span></summary>
+            <div class="specializations-menu">
+              <div class="specializations-menu-header">
+                <span class="specializations-menu-cross" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none"><line x1="14" y1="2" x2="14" y2="26" stroke="#0E7490" stroke-width="4"/><line x1="2" y1="14" x2="26" y2="14" stroke="#0E7490" stroke-width="4"/></svg></span>
+                <span><span class="specializations-menu-eyebrow">Medical Law Türkiye</span><span class="specializations-menu-heading">Our Specializations</span></span>
+              </div>
+              <div class="specializations-menu-grid">
+                <a href="rhinoplasty-malpractice.html">Rhinoplasty</a>
+                <a href="bbl-malpractice.html">Brazilian Butt Lift (BBL)</a>
+                <a href="breast-augmentation-malpractice.html">Breast Augmentation</a>
+                <a href="breast-lift-malpractice.html">Breast Lift</a>
+                <a href="breast-reduction-malpractice.html">Breast Reduction</a>
+                <a href="liposuction-malpractice.html">Liposuction</a>
+                <a href="hair-transplant-malpractice.html">Hair Transplant</a>
+                <a href="dental-treatments-malpractice.html">Dental Treatments</a>
+                <a href="in-vitro-fertilization-malpractice.html">IVF</a>
+                <a href="eyelid-lift-malpractice.html">Eyelid Surgery</a>
+                <a href="eye-treatments.html">Eye Treatments</a>
+                <a href="ear-lift-malpractice.html">Ear Surgery</a>
+                <a href="arm-lift-malpractice.html">Arm Lift</a>
+                <a href="leg-lift-malpractice.html">Leg Lift</a>
+                <a href="gynecomastia-malpractice.html">Gynecomastia</a>
+                <a href="hollywood-smile-malpractice.html">Hollywood Smile</a>
+                <a href="french-sling-malpractice.html">French Sling</a>
+                <a href="non-surgical-malpractice.html">Non-surgical Treatments</a>
+              </div>
+              <div class="specializations-menu-footer"><a class="specializations-menu-all" href="specializations.html">View all specializations →</a></div>
+            </div>
+          </details>
+        </li><li><a href="casestudies.html">Case Studies</a></li><li><a href="knowledge-hub.html" class="active">Knowledge Hub</a></li><li><a href="/#contact">Contact</a></li></ul>
       <a href="/#contact" class="nav-cta" id="navCtaBtn">Case Review</a>
       <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Toggle navigation menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
@@ -383,7 +414,7 @@ def render_page(item: dict, terms_by_slug: dict[str, dict]) -> str:
 
   <footer><div class="footer-inner"><div class="footer-top"><div class="footer-brand"><div class="footer-logo-wrap"><div class="footer-cross"><svg width="24" height="24" viewBox="0 0 28 28" fill="none"><line x1="14" y1="2" x2="14" y2="26" stroke="#0891B2" stroke-width="4"/><line x1="2" y1="14" x2="26" y2="14" stroke="#0891B2" stroke-width="4"/></svg></div><div class="footer-logo-text"><span class="footer-logo-main">Medical Law</span><span class="footer-logo-sub">Turkey</span></div></div><p>Legal representation for international patients experiencing complications after treatment in Türkiye.</p></div><div class="footer-nav"><h4>Our Specializations</h4><a href="rhinoplasty-malpractice.html">Rhinoplasty</a><a href="hair-transplant-malpractice.html">Hair Transplant</a><a href="dental-treatments-malpractice.html">Dental Care</a><a href="specializations.html">All Practice Areas</a></div><div class="footer-nav"><h4>Resources</h4><a href="articles.html">Articles</a><a href="casestudies.html">Case Studies</a><a href="glossary.html">Legal Glossary</a></div><div class="footer-legal"><h4>Legal</h4><a href="privacy-policy.html">Privacy Policy</a><a href="kvkk-gdpr-notice.html">KVKK/GDPR</a><a href="terms-of-use.html">Terms of Use</a></div></div><div class="footer-bottom"><p>Att. Başak Çavuşoğulları &amp; Att. Büşra Ocak</p><p class="footer-disclaimer">This website provides general legal information only. No attorney-client relationship is created until a formal engagement agreement is signed.</p><p>&copy; 2026 Medical Law Türkiye. All rights reserved.</p></div></div></footer>
 
-  <script src="navigation.js?v=20260925-contact1"></script>
+  <script src="navigation.js?v=20261202-specializations-menu1"></script>
   <script src="specialization-form.js?v=20260925-measure1"></script>
   <!-- ── FLOATING WHATSAPP ── -->
   <a href="https://wa.me/905319336316" class="floating-whatsapp" id="floatingWhatsapp" target="_blank" rel="noopener" aria-label="Contact us on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492l4.625-1.478A11.932 11.932 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75c-2.16 0-4.16-.69-5.795-1.86l-.415-.276-2.744.878.853-2.668-.3-.434A9.713 9.713 0 012.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75z"/></svg></a>
