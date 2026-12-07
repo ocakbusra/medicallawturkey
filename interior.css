@@ -205,3 +205,23 @@ footer .footer-legal a:hover {
     min-width: 0;
   }
 }
+
+.basic-patient-guide .case-hero-copy .section-desc {
+  margin-bottom: 0.85rem;
+  font-size: 1rem;
+}
+
+.basic-patient-guide .article-byline {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.basic-patient-guide .case-article :is(p, li) {
+  font-size: 1rem;
+}
+
+.basic-patient-guide :is(.case-hero-copy, [data-article-body]) a {
+  color: var(--teal-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
