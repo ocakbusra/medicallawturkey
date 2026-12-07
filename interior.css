@@ -225,3 +225,11 @@ footer .footer-legal a:hover {
   text-decoration: underline;
   text-underline-offset: 0.14em;
 }
+
+.basic-patient-guide .guide-illustration {
+  margin: 0;
+}
+
+.basic-patient-guide [data-article-body][id] {
+  scroll-margin-top: 6rem;
+}
